@@ -1,0 +1,5 @@
+# Không đẩy các file placeholder vid_*.jpg và script tiện ích cục bộ
+vid_*.jpg
+update_tv_photos.py
+cap_nhat_anh_tv.bat
+*.tmp

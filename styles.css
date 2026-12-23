@@ -1,0 +1,464 @@
+:root {
+  --bg-dark: #090605;
+  --cream: #fdf3e4;
+  --warm-gold: #f5cb78;
+  --ui-bg: rgba(20, 13, 11, 0.72);
+  --ui-border: rgba(245, 203, 120, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--cream);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ============================================================
+   WEBGL 3D CONTAINER
+   ============================================================ */
+.webgl-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  cursor: default;
+  z-index: 1;
+}
+
+.webgl-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cinematic-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(5, 3, 2, 0.52) 100%),
+    linear-gradient(to top, rgba(8, 4, 3, 0.42) 0%, transparent 18%);
+}
+
+/* ============================================================
+   TÂM NGẮM KIỂU ROBLOX DOORS
+   ============================================================ */
+.reticle-wrap {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.reticle-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 244, 224, 0.65);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.reticle-dot.active {
+  transform: scale(1.8);
+  background: var(--warm-gold);
+  box-shadow: 0 0 14px rgba(245, 203, 120, 0.9);
+}
+
+.reticle-prompt {
+  opacity: 0;
+  transform: translateY(4px);
+  background: rgba(18, 11, 9, 0.88);
+  border: 1px solid rgba(245, 203, 120, 0.68);
+  color: #fff2d6;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.reticle-prompt.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   THANH ĐIỀU KHIỂN TRÊN CÙNG
+   ============================================================ */
+.top-bar {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.brand-pill,
+.view-pills,
+.audio-pills {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  backdrop-filter: blur(10px);
+  border-radius: 999px;
+  padding: 5px 9px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
+}
+
+.brand-pill {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f9e4c3;
+}
+
+.dot-warm {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9c47;
+  box-shadow: 0 0 10px #ff9c47;
+}
+
+.pill-btn {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+}
+
+.pill-btn:hover {
+  background: rgba(245, 203, 120, 0.18);
+  border-color: rgba(245, 203, 120, 0.45);
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+}
+
+.pill-btn.active {
+  background: rgba(245, 203, 120, 0.25);
+  border-color: var(--warm-gold);
+  color: #fff5dc;
+}
+
+.pill-btn.warm {
+  background: linear-gradient(135deg, #9b2634, #c53a46);
+  border-color: rgba(255, 212, 138, 0.55);
+}
+
+.pill-btn.warm:hover {
+  background: linear-gradient(135deg, #b52d3d, #d84754);
+}
+
+/* ============================================================
+   HƯỚNG DẪN, TOAST & CHỮ KÝ
+   ============================================================ */
+.bottom-hint {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 40;
+  background: rgba(16, 10, 8, 0.72);
+  border: 1px solid rgba(245, 203, 120, 0.34);
+  backdrop-filter: blur(8px);
+  color: #f6e4c6;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  max-width: 94vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.toast-bubble {
+  position: fixed;
+  left: 50%;
+  bottom: 58px;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 70;
+  background: rgba(22, 13, 11, 0.92);
+  border: 1px solid var(--warm-gold);
+  color: #fff3da;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast-bubble.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cozy-sign {
+  position: fixed;
+  right: 24px;
+  bottom: 14px;
+  z-index: 30;
+  font-family: 'Cormorant Garamond', 'Brush Script MT', cursive;
+  font-style: italic;
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(255, 217, 138, 0.9);
+  text-shadow: 0 2px 12px rgba(255, 132, 42, 0.65);
+  pointer-events: none;
+}
+
+/* ============================================================
+   MODALS: ĐỌC BÁO & QUÀ TẶNG
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 5, 5, 0.74);
+  backdrop-filter: blur(6px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeIn 0.22s ease;
+}
+
+.close-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(80, 56, 38, 0.35);
+  background: rgba(80, 56, 38, 0.08);
+  color: #462f20;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.close-x:hover {
+  background: rgba(168, 42, 52, 0.16);
+}
+
+.newspaper-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: linear-gradient(170deg, #faf1df 0%, #ecdec2 100%);
+  color: #2f231a;
+  border-radius: 6px;
+  padding: 26px 30px 28px;
+  border: 1px solid #cbb692;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+}
+
+.news-top-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #705540;
+  border-top: 2px solid #3c2b1e;
+  border-bottom: 1px solid #3c2b1e;
+  padding: 5px 0;
+  margin-right: 26px;
+}
+
+.news-masthead {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(28px, 4vw, 42px);
+  text-align: center;
+  margin: 10px 0 8px;
+  letter-spacing: 1px;
+  color: #241911;
+}
+
+.news-divider {
+  height: 3px;
+  border-top: 2px solid #2f231a;
+  border-bottom: 1px solid #2f231a;
+  margin-bottom: 18px;
+}
+
+.news-columns {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+}
+
+.news-col h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 21px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: #6d1c23;
+}
+
+.news-col p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  margin: 0 0 12px;
+  text-align: justify;
+}
+
+.news-dropcap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  float: left;
+  font-size: 42px;
+  line-height: 0.85;
+  padding-right: 7px;
+  color: #8c232d;
+  font-weight: 700;
+}
+
+.news-box {
+  background: rgba(122, 92, 60, 0.1);
+  border: 1px solid rgba(90, 65, 42, 0.3);
+  border-radius: 4px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.news-box h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #54281b;
+}
+
+.news-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.news-note {
+  border-top: 1px dashed #9e8363;
+  padding-top: 10px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.news-sign {
+  margin-top: 6px;
+  text-align: right;
+  font-weight: 700;
+  color: #8c232d;
+  font-style: italic;
+}
+
+.gift-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(170deg, #fff8ec 0%, #f5e5cc 100%);
+  color: #362218;
+  border-radius: 16px;
+  border: 2px solid #d49e48;
+  padding: 24px 24px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.gift-badge {
+  display: inline-block;
+  background: #a42634;
+  color: #fff8ec;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.gift-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #7c1f29;
+}
+
+.gift-text {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.gift-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed #cfb189;
+  padding-top: 12px;
+}
+
+.gift-sign {
+  font-weight: 700;
+  font-style: italic;
+  color: #9e2935;
+}
+
+@media (max-width: 720px) {
+  .news-columns {
+    grid-template-columns: 1fr;
+  }
+  .bottom-hint {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

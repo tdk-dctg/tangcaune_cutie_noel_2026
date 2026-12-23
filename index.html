@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Chúc Mừng Giáng Sinh — TQZ 🎄🔥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <!-- WebGL 3D Canvas -->
+  <div id="webglContainer" class="webgl-container"></div>
+
+  <!-- Vignette nhẹ ấm áp -->
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+
+  <!-- Tâm ngắm chính giữa kiểu Roblox DOORS -->
+  <div class="reticle-wrap" aria-hidden="true">
+    <div class="reticle-dot" id="reticleDot"></div>
+    <div class="reticle-prompt" id="reticlePrompt"></div>
+  </div>
+
+  <!-- Thanh điều khiển góc nhìn & âm thanh trên cùng -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="dot-warm"></span>
+      <span>Chúc Mừng Giáng Sinh • TQZ</span>
+    </div>
+
+    <div class="view-pills" role="group" aria-label="Góc nhìn trong phòng">
+      <button class="pill-btn active" data-focus="relaxed">🪑 Ngồi ghế</button>
+      <button class="pill-btn" data-focus="tree">🎄 Cây thông</button>
+      <button class="pill-btn" data-focus="fire">🔥 Bếp sưởi</button>
+      <button class="pill-btn" data-focus="tv">📺 Xem Tivi</button>
+      <button class="pill-btn" id="fpsLockBtn" title="Lấy tâm chuột làm tâm góc nhìn như Roblox DOORS">🎮 Khóa chuột FPS</button>
+    </div>
+
+    <div class="audio-pills">
+      <button class="pill-btn" id="fireSfxBtn" title="Bật/tắt tiếng củi cháy">🔥 Lửa: Tắt</button>
+      <button class="pill-btn warm" id="musicBtn" title="Phát nhạc Giáng Sinh">🎵 Bật nhạc</button>
+      <button class="pill-btn" id="nextTrackBtn" title="Đổi bài hát">⏭</button>
+    </div>
+  </header>
+
+  <!-- Hướng dẫn thao tác ngắn gọn phía dưới -->
+  <div class="bottom-hint" id="bottomHint">
+    Bấm <b>Khóa chuột FPS</b> để xoay tâm góc nhìn như DOORS • Bấm trực tiếp lên <b>bánh, cacao, báo, quà, TV</b> để tương tác
+  </div>
+
+  <!-- Thông báo nổi nhẹ khi tương tác -->
+  <div class="toast-bubble" id="toastBubble" role="status" aria-live="polite"></div>
+
+  <!-- Chữ ký góc phải -->
+  <div class="cozy-sign">from tdk</div>
+
+  <!-- Modal Đọc Báo -->
+  <div class="modal-backdrop" id="newspaperModal" role="dialog" aria-modal="true" aria-labelledby="newsHeadline">
+    <article class="newspaper-sheet">
+      <button class="close-x" id="closeNewsBtn" aria-label="Đóng tờ báo">✕</button>
+      <div class="news-top-meta">
+        <span>SỐ ĐẶC BIỆT 24/12</span>
+        <span>PHÁT HÀNH: ĐÊM GIÁNG SINH</span>
+      </div>
+      <h1 class="news-masthead" id="newsHeadline">BÁO ĐÊM GIÁNG SINH</h1>
+      <div class="news-divider"></div>
+
+      <div class="news-columns">
+        <div class="news-col">
+          <h2>Bố mẹ ơi! Con được chụp ảnh với idol nổi tiếng là tqz hehehe =))</h2>
+          <p class="news-dropcap">
+            Tin nóng nhất đêm nay: tác giả xác nhận vừa chụp được ảnh với idol nổi tiếng <strong>tqz</strong> và đang vui đến mức phải lên ngay trang nhất tờ báo này để khoe cả nhà!
+          </p>
+        </div>
+
+        <div class="news-col">
+          <div class="news-box">
+            <h3>💌 Góc chia sẻ nhỏ</h3>
+            <p style="margin:0; font-size:14.5px; line-height:1.6;">
+              Mình thích cậu nói chuyện với mình và cũng thích chia sẻ với cậu, nhưng mà chỉ sợ là mình nói nhiều quá thành khoe khoang và nhiều thứ khác thoai, khi nào có dịp thì mình kể nhéee.
+            </p>
+          </div>
+          <div class="news-note">
+            <strong>Chúc mừng Giáng Sinh!</strong> ✨
+            <div class="news-sign">— from tdk</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Modal Hộp Quà -->
+  <div class="modal-backdrop" id="giftModal" role="dialog" aria-modal="true">
+    <article class="gift-card">
+      <button class="close-x" id="closeGiftBtn" aria-label="Đóng thiệp">✕</button>
+      <div class="gift-badge" id="giftBadge">🎁 Quà Giáng Sinh</div>
+      <h2 class="gift-title" id="giftTitle">Chúc mừng Giáng Sinh!</h2>
+      <p class="gift-text" id="giftText">Chúc mừng Giáng Sinh tqz nha! 🎄✨</p>
+      <div class="gift-footer">
+        <span class="gift-sign">— from tdk</span>
+        <button class="pill-btn warm" id="nextGiftBtn">Mở hộp quà kia ✨</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Three.js bản local (chạy 100% offline, không cần internet) -->
+  <script src="three.min.js"></script>
+  <script src="tv_photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
